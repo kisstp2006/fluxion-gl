@@ -31,6 +31,7 @@
 //! list points into the driver's own string, a version is four numbers.
 
 const std = @import("std");
+const fx_meta = @import("fx_meta.zig");
 const testing = std.testing;
 
 pub const enums = @import("enums.zig");
@@ -134,7 +135,7 @@ const Older = struct {
         for (absent) |gone| {
             if (std.mem.eql(u8, gone, wanted)) return null;
         }
-        inline for (@typeInfo(Older).@"struct".decls) |decl| {
+        inline for (fx_meta.declarations(@typeInfo(Older).@"struct")) |decl| {
             if (std.mem.eql(u8, decl.name, wanted)) return @ptrCast(&@field(Older, decl.name));
         }
         return @ptrCast(&stub);

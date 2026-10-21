@@ -29,6 +29,7 @@
 //! ```
 
 const std = @import("std");
+const fx_meta = @import("fx_meta.zig");
 const testing = std.testing;
 
 const enums = @import("enums.zig");
@@ -699,7 +700,7 @@ const FakeDriver = struct {
 
     fn get(name: [*:0]const u8) callconv(.c) ?loader.Proc {
         const wanted = std.mem.span(name);
-        inline for (@typeInfo(FakeDriver).@"struct".decls) |decl| {
+        inline for (fx_meta.declarations(@typeInfo(FakeDriver).@"struct")) |decl| {
             if (std.mem.eql(u8, decl.name, wanted)) return @ptrCast(&@field(FakeDriver, decl.name));
         }
         return @ptrCast(&stub);

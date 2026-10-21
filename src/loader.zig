@@ -171,7 +171,7 @@ pub const optionalCount = dyn.table.optionalCount;
 /// passing the table itself.
 fn Pointee(comptime T: type) type {
     const info = @typeInfo(T);
-    if (info != .pointer or info.pointer.size != .one or info.pointer.is_const) {
+    if (info != .pointer or info.pointer.size != .one or info.pointer.attrs.@"const") {
         @compileError("fluxion-gl: load wants a mutable pointer to the table (`&api`), not " ++ @typeName(T));
     }
     return info.pointer.child;
@@ -323,6 +323,6 @@ test "the status prints as one line for a startup log" {
     const status = tryLoad(&api, &fake, .{});
     try testing.expectEqualStrings(
         "1/3 loaded, 1 optional absent, 1 required missing, first glGetError",
-        try std.fmt.bufPrint(&buf, "{f}", .{status}),
+        try std.mem.print(&buf, "{f}", .{status}),
     );
 }

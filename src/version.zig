@@ -344,19 +344,19 @@ test "printing them for a log" {
     var buf: [64]u8 = undefined;
     try testing.expectEqualStrings(
         "OpenGL 4.6",
-        try std.fmt.bufPrint(&buf, "{f}", .{try Version.parse("4.6.0 NVIDIA")}),
+        try std.mem.print(&buf, "{f}", .{try Version.parse("4.6.0 NVIDIA")}),
     );
     try testing.expectEqualStrings(
         "OpenGL ES 3.2",
-        try std.fmt.bufPrint(&buf, "{f}", .{try Version.parse("OpenGL ES 3.2 Mesa")}),
+        try std.mem.print(&buf, "{f}", .{try Version.parse("OpenGL ES 3.2 Mesa")}),
     );
     try testing.expectEqualStrings(
         "OpenGL GLSL 3.30",
-        try std.fmt.bufPrint(&buf, "{f}", .{try Glsl.parse("3.30")}),
+        try std.mem.print(&buf, "{f}", .{try Glsl.parse("3.30")}),
     );
     // The two-digit minor is why this is not printed with {d}.{d}.
     try testing.expectEqualStrings(
         "OpenGL ES GLSL 3.00",
-        try std.fmt.bufPrint(&buf, "{f}", .{try Glsl.parse("OpenGL ES GLSL ES 3.00")}),
+        try std.mem.print(&buf, "{f}", .{try Glsl.parse("OpenGL ES GLSL ES 3.00")}),
     );
 }

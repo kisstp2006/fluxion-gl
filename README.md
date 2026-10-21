@@ -1,6 +1,6 @@
 # Fluxion GL
 
-The entry points of OpenGL and OpenGL ES, found at run time. For Zig 0.16.
+The entry points of OpenGL and OpenGL ES, found at run time. For Zig 0.17.
 Eight pieces that fit together:
 
 | Module | What it is |
@@ -435,7 +435,7 @@ signatures in it are the ones the driver expects.
 
 ## Requirements
 
-Zig 0.16.0.
+Zig 0.17.0.
 
 ## License
 

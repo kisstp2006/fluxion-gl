@@ -43,7 +43,7 @@ const testing = std.testing;
 const dyn = @import("fluxion_dyn");
 const loader = @import("loader.zig");
 
-const native_os = builtin.os.tag;
+const native_os = builtin.target.os.tag;
 
 /// The library is not installed, or is not where the loader looks for it.
 /// There is no more detail than that on purpose: every platform has its own
