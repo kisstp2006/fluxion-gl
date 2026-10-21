@@ -11,34 +11,11 @@
             .url = "git+https://github.com/kisstp2006/fluxion-dyn#78c8c2a2ddcad8e90d3b45c0f80023f0b479f26b",
             .hash = "fluxion_dyn-0.1.0-5Dy8EU9PAQAp7cuNi6RU8eu0pgcFXWUbrBq69b7idVnA",
         },
-
-        // What the examples draw with. Lazy: fetched only when the examples
-        // are built, which is when this is the root package or `-Dexamples`
-        // is given. A program that depends on `fluxion_gl` never downloads
-        // either, and the module itself imports neither - a loader has no
-        // business opening windows or having opinions about vectors.
-        .fluxion_platform = .{
-            .url = "git+https://github.com/kisstp2006/fluxion-platform#34bf721edc2920c7dcee82fa3f0d832ea2408f08",
-            .hash = "fluxion_platform-0.1.0-WsOjUU_5GgBCl8D_Rx1doGGZ2oSla-aC0Y21jX9Q7pTs",
-            .lazy = true,
-        },
-        .fluxion_math = .{
-            .url = "git+https://github.com/kisstp2006/fluxion-math#1868bdb33577c9653d355f59ddd7ea1177b0cfaa",
-            .hash = "fluxion_math-0.1.0-dfpZBX_OGQDOAYcHTfGTFzjg8z8S6olSgZrJvIXVeW2f",
-            .lazy = true,
-        },
-        // And what `--capture` saves a frame with.
-        .fluxion_image = .{
-            .url = "git+https://github.com/kisstp2006/fluxion-image#9d017f7f82556b6f587121f3255f7ff0a5ec3e55",
-            .hash = "fluxion_image-0.1.0-fyJkdX63AgASTcyVbd034C0ZTGGM-0kDT_IGQuBilnF0",
-            .lazy = true,
-        },
     },
     .paths = .{
         "build.zig",
         "build.zig.zon",
         "src",
-        "examples",
         "README.md",
     },
 }

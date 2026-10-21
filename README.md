@@ -67,15 +67,13 @@ One dependency comes with it, fetched the same way and needing nothing from
 you: [Fluxion Dyn](https://github.com/kisstp2006/fluxion-dyn), where `loader`
 and `library` get their machinery from.
 
-Three more are named in `build.zig.zon` and are *not* fetched for you:
-[Fluxion Platform](https://github.com/kisstp2006/fluxion-platform) opens the
-window the examples draw into,
-[Fluxion Math](https://github.com/kisstp2006/fluxion-math) is their matrices,
-and [Fluxion Image](https://github.com/kisstp2006/fluxion-image) saves a frame
-as a PNG. All three are `lazy`, and `build.zig` asks for them only when this
-is the package being built - so a program that depends on `fluxion_gl`
-downloads none of them, and the module imports none of them. Pass
-`-Dexamples=false` to skip them in a checkout of this repository too.
+Nothing else. The examples draw into a window of
+[Fluxion Platform](https://github.com/kisstp2006/fluxion-platform), with
+matrices from [Fluxion Math](https://github.com/kisstp2006/fluxion-math), and
+save a frame as a PNG with [Fluxion Image](https://github.com/kisstp2006/fluxion-image):
+all three are above this package, so the examples are in
+[Fluxion Examples](https://github.com/kisstp2006/fluxion-examples) and this
+package does not name them.
 
 ## Tour
 
@@ -340,45 +338,48 @@ api.clear(c.color_buffer_bit | c.depth_buffer_bit);
 api.drawArrays(c.triangles, 0, 3);
 ```
 
-`zig build example` runs exactly this, against a driver that does not exist:
+`zig build example-gl`, in [Fluxion Examples](https://github.com/kisstp2006/fluxion-examples),
+runs exactly this, against a driver that does not exist:
 two dozen commands that print what they were asked to do, so the tour draws
 its triangle on a machine with no graphics card at all.
 
 ## Examples
 
-Each has a step of its own. The two with windows in them open one and keep it
-until it is closed — escape or the close button — and they take
-`-- --frames N` to stop after a fixed count instead, or `-- --capture out.png`
-to skip the window altogether and write one frame to a file:
+They are in [Fluxion Examples](https://github.com/kisstp2006/fluxion-examples),
+and run from there. Each has a step of its own. The two with windows in them
+open one and keep it until it is closed — escape or the close button — and
+they take `-- --frames N` to stop after a fixed count instead, or
+`-- --capture out.png` to skip the window altogether and write one frame to a
+file:
 
 ```bash
-zig build example-cube3d                              # a window, until you close it
-zig build example-cube3d -- --capture cube3d.png      # no window, one PNG
+zig build example-gl-cube3d                              # a window, until you close it
+zig build example-gl-cube3d -- --capture cube3d.png      # no window, one PNG
 ```
 
 `--capture` is the same drawing into a framebuffer object instead of the one
 the window owns, so it works on a machine nobody is looking at — and it is
 what makes the pictures in this README reproducible.
 
-`zig build examples` runs all five in turn and has to finish on its own, so it
-runs those two in `--capture` mode: it writes `zig-out/scene2d.png` and
-`zig-out/cube3d.png` rather than flashing a window for three seconds and
-taking it away again.
+`zig build examples` runs all five in turn (and every other library's too) and
+has to finish on its own, so it runs those two in `--capture` mode: it writes
+`zig-out/gl-scene2d.png` and `zig-out/gl-cube3d.png` rather than flashing a
+window for three seconds and taking it away again.
 
 | Example | What it shows |
 | --- | --- |
-| `zig build example` | The tour: resolving entry points, reading the version, looking for extensions, and one triangle's worth of calls printed as a driver receives them. No context and no window. |
-| `zig build example-capabilities` | What this machine's OpenGL is — vendor, renderer, version, shading language, profile, limits, extensions — asked of a real context through a four-command table that loads on anything back to ES 2.0. |
-| `zig build example-portable` | The same triangle on a desktop 3.3 driver, an ES 3.0 device and an ES 2.0 one, deciding between `glClearDepth` and `glClearDepthf` and between having vertex arrays and not, by loading tables rather than by `#ifdef`. |
-| `zig build example-scene2d` | 2D: a dozen textured quads bouncing in a window, in one instanced draw call, with an orthographic matrix and alpha blending. |
-| `zig build example-cube3d` | 3D: a lit cube turning, with a depth buffer, backface culling, a perspective projection and a normal per face. |
+| `zig build example-gl` | The tour: resolving entry points, reading the version, looking for extensions, and one triangle's worth of calls printed as a driver receives them. No context and no window. |
+| `zig build example-gl-capabilities` | What this machine's OpenGL is — vendor, renderer, version, shading language, profile, limits, extensions — asked of a real context through a four-command table that loads on anything back to ES 2.0. |
+| `zig build example-gl-portable` | The same triangle on a desktop 3.3 driver, an ES 3.0 device and an ES 2.0 one, deciding between `glClearDepth` and `glClearDepthf` and between having vertex arrays and not, by loading tables rather than by `#ifdef`. |
+| `zig build example-gl-scene2d` | 2D: a dozen textured quads bouncing in a window, in one instanced draw call, with an orthographic matrix and alpha blending. |
+| `zig build example-gl-cube3d` | 3D: a lit cube turning, with a depth buffer, backface culling, a perspective projection and a normal per face. |
 
-The first and the third talk to a driver that is not there — `examples/driver.zig`,
+The first and the third talk to a driver that is not there — `examples/gl/driver.zig`,
 which answers `getProcAddress` and remembers what it was told — because they
 are about loading rather than drawing, and a fake driver can be a version
 behind on purpose. The other three open a real context and use the real one.
 
-`examples/window.zig` is a window with a context in it, and it is
+`examples/gl/window.zig` is a window with a context in it, and it is
 [Fluxion Platform](https://github.com/kisstp2006/fluxion-platform) doing the work: Win32 and WGL here,
 X11 and GLX or Wayland and EGL there, chosen when the program starts. What is
 left in the file is the shape the examples want — one struct with a `pump`
@@ -388,17 +389,17 @@ to `load` as it is. It already looks in both places a command can be — the
 context's extension mechanism, and `opengl32.dll` behind it for everything
 from 1.1 — so `library.Chain` is for a program that brought its own window.
 
-`examples/render.zig` is the shader boilerplate. The four-by-fours come from
+`examples/gl/render.zig` is the shader boilerplate. The four-by-fours come from
 [Fluxion Math](https://github.com/kisstp2006/fluxion-math) — `proj.Clip.gl`
 is the one line that says which API's clip space a projection is for — and
 `--capture` writes its frame out with
 [Fluxion Image](https://github.com/kisstp2006/fluxion-image), told that
 `glReadPixels` hands the bottom row back first. None of it is part of the
 library: a loader has no business having an opinion about your vectors, and
-less about your pixels. All three libraries are lazy dependencies of the
-examples alone; see [Install](#install).
+less about your pixels. All three libraries are dependencies of the
+examples alone.
 
-All of them carry tests, and `zig build test` runs them, because an entry
+All of them carry tests, and `zig build test` in Fluxion Examples runs them, because an entry
 point nothing has called is a guess. They open a hidden context and draw into
 a framebuffer object: the cube renders a frame and checks that its middle is
 the cube, its corners are the background, and at least three faces are
@@ -415,10 +416,12 @@ GLFW or SDL hands `load` their `getProcAddress` exactly the same way.
 
 ```bash
 zig build test        # run the test suite
-zig build example     # build and run the demo tour
-zig build examples    # build and run every example
 zig build docs        # generate API docs into zig-out/docs
 ```
+
+The examples are built and run in
+[Fluxion Examples](https://github.com/kisstp2006/fluxion-examples)
+(`zig build example-gl`, `zig build examples`).
 
 The tests load both tables against fake drivers — one with everything, one
 that stopped at OpenGL 3.2, one with ES 2.0 and no more — and check that every
