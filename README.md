@@ -417,6 +417,7 @@ GLFW or SDL hands `load` their `getProcAddress` exactly the same way.
 ```bash
 zig build test        # run the test suite
 zig build docs        # generate API docs into zig-out/docs
+zig build bench       # time loading, draws, state changes and uploads (Windows; -- --out gl.json)
 ```
 
 The examples are built and run in
